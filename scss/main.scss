@@ -1,0 +1,30 @@
+// ==================================================
+// MAIN.SCSS - Archivo principal que importa todos los parciales
+// ==================================================
+
+// 1. Abstracts - Variables, mixins, funciones
+@import 'abstracts/variables';
+@import 'abstracts/mixins';
+
+// 2. Base - Reset, tipografía, elementos base
+@import 'base/reset';
+@import 'base/typography';
+
+// 3. Layout - Componentes de layout principales
+@import 'layout/header';
+@import 'layout/navigation';
+@import 'layout/footer';
+
+// 4. Components - Componentes reutilizables
+@import 'components/buttons';
+@import 'components/cards';
+@import 'components/sections';
+
+// 5. Pages - Estilos específicos de páginas
+@import 'pages/home';
+
+// 6. Themes - Temas y variaciones de color (opcional)
+// @import 'themes/default';
+
+// 7. Vendors - Librerías de terceros (si las hay)
+// @import 'vendors/fontawesome';

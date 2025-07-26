@@ -1,0 +1,53 @@
+// ==================================================
+// RESET.SCSS - Reset y normalización CSS
+// ==================================================
+
+// Reset básico
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+// HTML y body
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: $font-family-base;
+  line-height: $line-height-base;
+  color: $black;
+  background-color: $white;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+// Elementos de lista
+ul,
+ol {
+  list-style: none;
+}
+
+// Enlaces
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+// Imágenes
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+// Botones
+button {
+  background: none;
+  border: none;
+  font: inherit;
+  cursor: pointer;
+}

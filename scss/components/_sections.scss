@@ -1,0 +1,69 @@
+// ==================================================
+// SECTIONS.SCSS - Estilos de secciones
+// ==================================================
+
+// Contenedor general
+.container {
+  @include container();
+}
+
+// Título de sección
+.section-title {
+  @include section-title();
+}
+
+// Sección de servicios
+.services {
+  @include section-spacing();
+  background: $gradient-background;
+  
+  &-grid {
+    @include grid-responsive();
+  }
+}
+
+// Sección de paquetes
+.packages {
+  @include section-spacing();
+  background: $gradient-secondary;
+  color: $white;
+  
+  .section-title {
+    color: $white;
+    
+    &::after {
+      background: linear-gradient(90deg, $white, $primary-lighter, $white);
+    }
+  }
+  
+  &-grid {
+    @include grid-responsive();
+    margin-top: $spacing-xl;
+  }
+}
+
+// Sección de contacto
+.contact {
+  @include section-spacing();
+  background: $gradient-background;
+  
+  &-grid {
+    @include grid-responsive();
+    margin-top: $spacing-xl;
+  }
+}
+
+// Grids responsivos
+@include respond-to(sm) {
+  .services-grid,
+  .packages-grid,
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: $spacing-md;
+  }
+}
+
+// Efectos de scroll para secciones
+section {
+  scroll-margin-top: 80px; // Compensa la navegación fija
+}

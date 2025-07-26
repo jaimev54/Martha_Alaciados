@@ -1,0 +1,159 @@
+// ==================================================
+// CARDS.SCSS - Estilos de tarjetas
+// ==================================================
+
+// Tarjeta base
+.card {
+  background: $white;
+  padding: $spacing-lg;
+  border-radius: $border-radius-md;
+  @include card-shadow();
+  @include card-hover();
+  @include fade-in-up();
+}
+
+// Tarjetas de servicios
+.service-card {
+  @extend .card;
+  background: linear-gradient(135deg, $white, $primary-lighter);
+  text-align: center;
+  border: 2px solid rgba($primary-color, 0.1);
+  
+  &:hover {
+    border-color: $primary-light;
+    background: linear-gradient(135deg, $white, $secondary-color);
+  }
+  
+  // Icono del servicio
+  &__icon {
+    @include service-icon();
+  }
+  
+  // Título del servicio
+  h3 {
+    color: $black;
+  }
+  
+  // Descripción del servicio
+  p {
+    color: $gray-light;
+  }
+}
+
+// Tarjetas de paquetes
+.package-card {
+  @extend .card;
+  background: rgba($white, 0.1);
+  text-align: center;
+  border: 2px solid rgba($white, 0.2);
+  backdrop-filter: blur(10px);
+  @include card-hover(-5px);
+  
+  &:hover {
+    background: rgba($primary-lighter, 0.25);
+    border-color: $secondary-color;
+  }
+  
+  // Paquete destacado
+  &--featured {
+    border-color: $primary-lighter;
+    background: rgba($primary-lighter, 0.2);
+    box-shadow: 0 10px 30px rgba($primary-lighter, 0.3);
+    transform: scale(1.05);
+    
+    @include respond-to(sm) {
+      transform: none;
+    }
+  }
+  
+  // Precio del paquete
+  &__price {
+    @extend .price;
+    color: inherit;
+  }
+  
+  // Título del paquete
+  &__title {
+    font-size: $font-size-xl;
+    margin-bottom: $spacing-md;
+  }
+  
+  // Lista de características
+  &__features {
+    list-style: none;
+    margin-bottom: $spacing-lg;
+    
+    li {
+      padding: $spacing-xs 0;
+      border-bottom: 1px solid rgba($white, 0.2);
+      @include flex-center();
+      gap: $spacing-xs;
+      
+      &:last-child {
+        border-bottom: none;
+      }
+      
+      i {
+        color: $primary-lighter;
+        flex-shrink: 0;
+      }
+    }
+  }
+}
+
+// Tarjetas de contacto
+.contact-info,
+.schedule {
+  @extend .card;
+  
+  h3 {
+    margin-bottom: $spacing-md;
+    color: $black;
+  }
+}
+
+// Items de contacto
+.contact-item {
+  @include flex-center();
+  justify-content: flex-start;
+  margin-bottom: $spacing-md;
+  
+  i {
+    font-size: $font-size-xl;
+    color: $accent-color;
+    margin-right: $spacing-sm;
+    width: 30px;
+    flex-shrink: 0;
+  }
+  
+  div {
+    flex: 1;
+    
+    strong {
+      color: $black;
+    }
+  }
+}
+
+// Items de horario
+.schedule-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: $spacing-sm 0;
+  border-bottom: 1px solid rgba($secondary-color, 0.3);
+  
+  &:last-child {
+    border-bottom: none;
+  }
+  
+  span {
+    &:first-child {
+      font-weight: 600;
+    }
+    
+    &:last-child {
+      color: $gray-light;
+    }
+  }
+}

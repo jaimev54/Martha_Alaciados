@@ -1,0 +1,47 @@
+// ==================================================
+// FOOTER.SCSS - Estilos del footer
+// ==================================================
+
+.footer {
+  background: $black;
+  color: $white;
+  text-align: center;
+  padding: $spacing-lg;
+  
+  .container {
+    @include container();
+  }
+  
+  // Título del footer
+  h3 {
+    color: $white;
+    margin-bottom: $spacing-sm;
+  }
+  
+  // Enlaces sociales
+  .social-links {
+    margin: $spacing-sm 0;
+    
+    a {
+      color: $white;
+      font-size: $font-size-xl;
+      margin: 0 $spacing-sm;
+      @include transition();
+      
+      &:hover {
+        color: $accent-color;
+        transform: translateY(-2px);
+      }
+    }
+  }
+  
+  // Texto del footer
+  p {
+    color: rgba($white, 0.8);
+    margin-bottom: $spacing-xs;
+    
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+}

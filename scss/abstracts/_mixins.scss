@@ -1,0 +1,157 @@
+// ==================================================
+// MIXINS.SCSS - Mixins reutilizables
+// ==================================================
+
+// Mixin para media queries responsivas
+@mixin respond-to($breakpoint) {
+  @if $breakpoint == xs {
+    @media (max-width: $breakpoint-xs) { @content; }
+  }
+  @if $breakpoint == sm {
+    @media (max-width: $breakpoint-sm) { @content; }
+  }
+  @if $breakpoint == md {
+    @media (max-width: $breakpoint-md) { @content; }
+  }
+  @if $breakpoint == lg {
+    @media (max-width: $breakpoint-lg) { @content; }
+  }
+}
+
+// Mixin para flexbox centrado
+@mixin flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+// Mixin para grid responsivo
+@mixin grid-responsive($min-width: 300px, $gap: $spacing-lg) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax($min-width, 1fr));
+  gap: $gap;
+}
+
+// Mixin para transiciones
+@mixin transition($properties: all, $duration: $transition-fast, $timing: ease) {
+  transition: $properties $duration $timing;
+}
+
+// Mixin para sombras con hover
+@mixin card-shadow($base: $shadow-md, $hover: $shadow-lg) {
+  box-shadow: $base;
+  
+  &:hover {
+    box-shadow: $hover;
+  }
+}
+
+// Mixin para efectos de hover en tarjetas
+@mixin card-hover($translate: -10px, $scale: 1) {
+  @include transition(all);
+  
+  &:hover {
+    transform: translateY($translate) scale($scale);
+  }
+}
+
+// Mixin para gradiente de texto
+@mixin gradient-text($gradient: $gradient-primary) {
+  background: $gradient;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+// Mixin para botones
+@mixin button-style(
+  $bg: $gradient-button,
+  $color: $primary-dark,
+  $border: 2px solid $secondary-color,
+  $padding: $spacing-sm $spacing-lg,
+  $radius: $border-radius-lg
+) {
+  background: $bg;
+  color: $color;
+  border: $border;
+  padding: $padding;
+  border-radius: $radius;
+  font-weight: bold;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  @include transition();
+  
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: $shadow-button;
+  }
+}
+
+// Mixin para secciones
+@mixin section-spacing($padding: $spacing-2xl $spacing-lg) {
+  padding: $padding;
+}
+
+// Mixin para títulos de sección
+@mixin section-title($size: $font-size-3xl, $color: $black) {
+  text-align: center;
+  font-size: $size;
+  margin-bottom: $spacing-xl;
+  color: $color;
+  position: relative;
+  
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 4px;
+    background: linear-gradient(90deg, $primary-color, $primary-light, $primary-dark);
+    border-radius: 2px;
+  }
+}
+
+// Mixin para iconos
+@mixin service-icon($size: 3rem, $color: $primary-color) {
+  font-size: $size;
+  color: $color;
+  margin-bottom: $spacing-sm;
+  filter: drop-shadow(0 2px 4px rgba($primary-color, 0.3));
+}
+
+// Mixin para backdrop blur
+@mixin backdrop-blur($blur: 10px, $bg: rgba($primary-lighter, 0.95)) {
+  background: $bg;
+  backdrop-filter: blur($blur);
+}
+
+// Mixin para animaciones
+@mixin fade-in-up($duration: $transition-smooth) {
+  animation: fadeInUp $duration ease-out;
+}
+
+// Keyframes para animaciones
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// Mixin para contenedor centrado
+@mixin container {
+  max-width: $container-max-width;
+  margin: 0 auto;
+  padding: 0 $spacing-sm;
+  
+  @include respond-to(sm) {
+    padding: 0 $spacing-lg;
+  }
+}

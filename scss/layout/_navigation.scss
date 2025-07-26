@@ -1,0 +1,82 @@
+// ==================================================
+// NAVIGATION.SCSS - Estilos de navegación
+// ==================================================
+
+.nav {
+  @include backdrop-blur();
+  padding: $spacing-sm 0;
+  position: sticky;
+  top: 0;
+  z-index: $z-index-nav;
+  box-shadow: $shadow-sm;
+  @include transition(all);
+  
+  // Lista de navegación
+  ul {
+    @include flex-center();
+    gap: $spacing-xl;
+    margin: 0;
+    padding: 0;
+    
+    @include respond-to(sm) {
+      flex-wrap: wrap;
+      gap: $spacing-sm;
+      padding: 0 $spacing-sm;
+    }
+    
+    @include respond-to(xs) {
+      gap: $spacing-xs;
+    }
+  }
+  
+  // Items de navegación
+  li {
+    margin: 0;
+  }
+  
+  // Enlaces de navegación
+  a {
+    color: $black;
+    font-weight: 600;
+    padding: #{$spacing-sm * 0.75} $spacing-md;
+    border-radius: $border-radius-xl;
+    @include transition();
+    position: relative;
+    @include flex-center();
+    gap: $spacing-xs;
+    white-space: nowrap;
+    
+    @include respond-to(sm) {
+      padding: $spacing-xs $spacing-sm;
+      font-size: 0.9rem;
+    }
+    
+    @include respond-to(xs) {
+      padding: #{$spacing-xs * 0.8} #{$spacing-sm * 0.8};
+      font-size: 0.8rem;
+      
+      i {
+        display: none;
+      }
+    }
+    
+    // Iconos
+    i {
+      font-size: $font-size-base;
+    }
+    
+    // Efecto hover
+    &:hover {
+      color: $primary-darker;
+      background: rgba($primary-color, 0.15);
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba($primary-color, 0.3);
+    }
+  }
+  
+  // Efecto de scroll
+  &.scrolled {
+    background: rgba($primary-lighter, 0.98);
+    box-shadow: $shadow-nav;
+  }
+}
